@@ -1,1 +1,3 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
+HYBIRD is a numerical code that combines a Lattice-Boltzmann Method (LBM) solver for fluid dynamics with a Discrete Element Method (DEM) solver for the solution of the dynamics of a particle ensemble. Both DEM and LBM are parallelized using OpenMP loops, and therefore optimized for a few processors, sharing memory.
