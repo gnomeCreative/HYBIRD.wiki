@@ -1,0 +1,3 @@
+**Overview**
+
+Each run of the code creates a simulation subfolder inside the folder specified by the option -d path_to_result_directory in the command line. The subfolder is named after the string given by the option -n simulation_name, always in the command line. If not specified, or if the name is set to time, the name will follow the format YYYYMMDD_HHMMSS with YYYY the year, MM the month, DD the day, HH the hour, MM the minute, and SS the second of the launching time.
