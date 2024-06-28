@@ -1,6 +1,6 @@
 The configuration files, which include setting for both DEM and LBM, are now described.
 
-Switchers for solvers
+**Switchers for solvers**
 
     demSolver: Activates the DEM solver. Note that particles can be included also if this parameter is off, but they will not move (see objects below).
         Type: Boolean (0-1).
@@ -8,7 +8,7 @@ Switchers for solvers
 
     lbmSolver: Activates the LBM solvers. If off, no fluid is included.
         Type: Boolean (0-1).
-        Default: 0.
+        Default: 0.********
 
     freeSurfaceSolver: Activates the free-surface solver for LBM. If off, the free surface will not evolve. This is mostly an optimization parameter: if there is no need for the free surface to evolve, keeping it off will increase performance.
         Type: Boolean (0-1).
@@ -22,13 +22,13 @@ Switchers for solvers
         Type: Boolean (0-1).
         Default: 0.
 
-Problem Name
+**Problem Name**
 
     problemName: Unless the code has been modified for a specific problem, this parameter should be kept to NONE. It is used to activate parts of the codes that have been implemented for a specific geometry or problem (e.g., an algorithm for printing some additional files, or a special geometry).
         Type: String.
         Default: NONE.
 
-Output
+**Output**
 
     screenExpTime: Simulation time interval between two on-screen prints of the state of the system. This is not automatically set to happen at every time step an in LES. If screenExpTime=0, this output is suppressed.
         Type: Double.
@@ -66,7 +66,7 @@ Output
         Type: Array of integers.
         Default: " " (empty).
 
-Time integration
+**Time integration**
 
     demInitialRepeat: This activates the possibility to have DEM run for a specific time before LBM starts to iterate. Useful if the particles need to arrange on specific patterns before the fluid should begin. It is, however, recommended to not use this parameter. It is better to have a specific, DEM-only simulation run, and then use the particle recycle files.
         Type: Double.
@@ -96,7 +96,7 @@ Time integration
         Type: Double.
         Default: 0.1.
 
-Domain and forcing
+**Domain and forcing**
 
     domainSizeX, domainSizeY, domainSizeZ: Domain size in the three directions.
         Type: Double.
@@ -122,7 +122,7 @@ Domain and forcing
         Type: Integer.
         Default: 7.
 
-LBM parameters
+**LBM parameters**
 
     latticeSpacing: Lattice spacing for LBM. The domain size in all directions must be a multiple of the lattice spacing. This is a key parameter, both for stability and scaling. In an LBM-DEM simulation, this should be sufficiently smaller than the particle diameter.
         Type: Double.
@@ -302,7 +302,7 @@ DEM parameters and contact laws
         Type: Double.
         Default: 0.0.
 
-Rotational reference frame
+**Rotational reference frame**
 
     coriolisSolver: Activates the Coriolis apparent acceleration.
         Type: Boolean (0-1).
@@ -319,30 +319,3 @@ Rotational reference frame
     rotationCenterX, rotationCenterY, rotationCenterZ: Coordinates of the centre of rotation.
         Type: Double.
         Default: 0.0.
-
-Restart and geometrical files
-Particle/Object restart file
-
-Every run with DEM activated requires the provision of two extra restart files: the particle restart file and the object restart file. Both have the same format, which is:
-
-NP
-index_0 size_0 r_0 px_0 py_0 pz_0 ux_0 uy_0 uz_0 wx_0 wy_0 wz_0 q0_0 q1_0 q2_0 q3_0 qp0_0 qp1_0 qp2_0 qp3_0
-index_1 size_1 r_1 px_1 py_1 pz_1 ux_1 uy_1 uz_1 wx_1 wy_1 wz_1 q0_1 q1_1 q2_1 q3_1 qp0_1 qp1_1 qp2_1 qp3_1
-...
-index_NP size_NP r_NP px_NP py_NP pz_NP ux_NP uy_NP uz_NP wx_NP wy_NP wz_NP q0_NP q1_NP q2_NP q3_NP qp0_NP qp1_NP qp2_NP qp3_NP
-
-Here, NP is the total number of particles and is written in the first line. What follows is a sequence of lines, one for each particle, describing the state of motion and the geometrical characteristics of that particle.
-
-    index: This is a sequential integer, growing from 0 to NPNP​.
-    size: In this version, has to be 1 (spherical particle).
-    r: The radius of the particle.
-    px py pz: The particle initial position.
-    ux uy uz: The particle initial velocity.
-    wx wy wz: The particle initial rotational velocity.
-    q0 q1 q2 q3: The particle initial orientation, expressed in quaternions. When unknown, the values (1 0 0 0) are sufficient.
-    qp0 qp1 qp2 qp3: The particle initial rotational speed, expressed in quaternion rates. When unknown, the values (0 0 0 0) are sufficient.
-
-In case this file is used to generate objects (immobile particles), all velocities and rotational velocities entries are ignored by the code.
-Fluid restart file
-
-Missing...
