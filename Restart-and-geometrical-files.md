@@ -10,7 +10,7 @@ Every run with DEM activated requires the provision of two extra restart files: 
 
 Here, NP is the total number of particles and is written in the first line. What follows is a sequence of lines, one for each particle, describing the state of motion and the geometrical characteristics of that particle.
 
-* `index`: This is a sequential integer, growing from 0 to NP​.
+* `index`: This is a sequential integer, growing from `0` to `NP`​.
 * `size`: In this version, has to be 1 (spherical particle).
 * `r`: The radius of the particle.
 * `px` `py` `pz`: The particle initial position.
