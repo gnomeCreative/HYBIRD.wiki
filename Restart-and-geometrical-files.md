@@ -10,14 +10,14 @@ Every run with DEM activated requires the provision of two extra restart files: 
 
 Here, NP is the total number of particles and is written in the first line. What follows is a sequence of lines, one for each particle, describing the state of motion and the geometrical characteristics of that particle.
 
-* `index`: This is a sequential integer, growing from 0 to NPNP​.
+* `index`: This is a sequential integer, growing from 0 to NP​.
 * `size`: In this version, has to be 1 (spherical particle).
 * `r`: The radius of the particle.
 * `px` `py` `pz`: The particle initial position.
 * `ux` `uy` `uz`: The particle initial velocity.
 * `wx` `wy` `wz`: The particle initial rotational velocity.
-* `q0` `q1` `q2` `q3`: The particle initial orientation, expressed in quaternions. When unknown, the values (1 0 0 0) are sufficient.
-* `qp0` `qp1` `qp2` `qp3`: The particle initial rotational speed, expressed in quaternion rates. When unknown, the values (0 0 0 0) are sufficient.
+* `q0` `q1` `q2` `q3`: The particle initial orientation, expressed in quaternions. When unknown, the values (`1 0 0 0`) are sufficient.
+* `qp0` `qp1` `qp2` `qp3`: The particle initial rotational speed, expressed in quaternion rates. When unknown, the values (`0 0 0 0`) are sufficient.
 
 In case this file is used to generate objects (immobile particles), all velocities and rotational velocities entries are ignored by the code.
 
