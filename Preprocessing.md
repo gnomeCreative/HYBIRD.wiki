@@ -25,7 +25,7 @@ The number that substitutes n_p sets the number of processors that run the simul
 * `-c path/to/config/file.cfg`: This is a compulsory option. Specifies the location of the configuration file, which can be of any extension (.cfg is used throughout this manual).
 * `-d path/to/storage/folder`: Specifies the location of the directory where the results should be created. The directory needs to exist before the code starts running. Note that every simulation run will then create a subfolder within this directory.
 * `-n simulation_name`: Specifies the name of the simulation. Eventually, this is the name of the subfolder created by the simulation. If the name is specified as -n time, then the subfolder will be named as a combination of the date and time of when the simulation starts.
-* Other options: Any parameter set in the configuration file can be overwritten using the following pattern: -{config_parameter} {value} as an additional option in the command line. Particularly useful when a large set of simulations is run, because it cancels the need to have multiple configuration files.
+* Other options: Any parameter set in the configuration file can be overwritten using the following pattern: `-{config_parameter} {value}` as an additional option in the command line. Particularly useful when a large set of simulations is run, because it cancels the need to have multiple configuration files.
 
 ## **Running the code on the HPC@POLITO cluster**
 
