@@ -1,5 +1,10 @@
+![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
+## **Overview**
+
 Most output files are meant to be loaded using the open-source visualization program Paraview, which can be obtained at [www.paraview.org/download](https://www.paraview.org/download). Paraview is relatively easy to use and has a large number of users, meaning finding answers on the Internet is usually quick. Once Paraview is downloaded and installed, the files can be opened by selecting File → Open and selecting the sequence of gather files in one of the data folders, such as fluidData or particleData. All files to be opened with Paraview are written using the Visualization ToolKit (VTK) standard. Useful information about how these files are structured can be found at [www.vtk.org](https://www.vtk.org/).
-4.1 The fluid files
+
+## **The fluid files**
 
 The fluid output files appear in the folder fluidData and are named with the format fluidIIIIII.vti, with the iteration at the time of printing appearing in place of IIIIII. These files cannot be used to restart the fluid simulation from a specific iteration; they are only for visualization purposes.
 
