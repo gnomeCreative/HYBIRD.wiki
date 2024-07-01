@@ -1,3 +1,5 @@
+![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
 ## **Particle/Object restart file**
 
 Every run with DEM activated requires the provision of two extra restart files: the particle restart file and the object restart file. Both have the same format, which is:
