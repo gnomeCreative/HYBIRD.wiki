@@ -10,7 +10,7 @@
 
 ### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Post%E2%80%90processing)
 
-[Paraview files](https://github.com/gnomeCreative/HYBIRD/wiki/Paraviewfiles)
+[Paraview files](https://github.com/gnomeCreative/HYBIRD/wiki/Paraview-files)
 
 ### [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
 
