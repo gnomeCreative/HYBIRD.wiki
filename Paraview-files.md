@@ -5,11 +5,11 @@ The fluid output files appear in the folder fluidData and are named with the for
 
 The data contained in the Paraview fluid is:
 
-    v: The fluid velocity (vector, 3 components).
-    pressure: The fluid pressure (scalar).
-    dynVisc: The dynamic viscosity (scalar, for non-Newtonian or turbulent flows).
-    friction: The friction coefficient (scalar, for frictional rheologies).
-    type: A scalar helpful to identify the different types of nodes in the domain (0: fluid, 2: gas, 3: interface, 4: periodicity, 5: slip static wall, 6: slip moving wall, 7: no-slip static wall, 8: no-slip moving wall, 9: cylinder, 10: object, 11: topography, 12: outlet).
+   *  v: The fluid velocity (vector, 3 components).
+*     pressure: The fluid pressure (scalar).
+*     dynVisc: The dynamic viscosity (scalar, for non-Newtonian or turbulent flows).
+*     friction: The friction coefficient (scalar, for frictional rheologies).
+*     type: A scalar helpful to identify the different types of nodes in the domain (0: fluid, 2: gas, 3: interface, 4: periodicity, 5: slip static wall, 6: slip moving wall, 7: no-slip static wall, 8: no-slip moving wall, 9: cylinder, 10: object, 11: topography, 12: outlet).
 
 When loaded, the data looks initially as an empty cuboid. To visualize variables, it is very useful to use slices or stream tracers.
 4.2 The Lagrangian fluid files
