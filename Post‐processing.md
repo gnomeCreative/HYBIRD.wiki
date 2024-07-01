@@ -1,3 +1,5 @@
+![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
 ## **Overview**
 
 Each run of the code creates a simulation subfolder inside the folder specified by the option -d path_to_result_directory in the command line.
