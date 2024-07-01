@@ -1,6 +1,6 @@
 **Energy Files**
 
-    energy.dat: Contains the energy of fluid and particles, listed in columns with this order: time, particle mass, particle translational kinetic energy, particle rotational kinetic energy, particle potential energy, fluid mass, fluid kinetic energy, fluid potential energy, fluid mass inside particles, fluid kinetic energy inside particles, fluid potential energy inside particles.
+energy.dat: Contains the energy of fluid and particles, listed in columns with this order: time, particle mass, particle translational kinetic energy, particle rotational kinetic energy, particle potential energy, fluid mass, fluid kinetic energy, fluid potential energy, fluid mass inside particles, fluid kinetic energy inside particles, fluid potential energy inside particles.
 
 **General Files**
 
