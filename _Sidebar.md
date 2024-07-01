@@ -8,9 +8,9 @@
 
 [Restart and geometrical files](https://github.com/gnomeCreative/HYBIRD/wiki/Restart-and-geometrical-files)
 
-### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Post-processing)
+### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Postprocessing)
 
-[Paraview files](https://github.com/gnomeCreative/HYBIRD/wiki/Paraview-files)
+[Paraview files](https://github.com/gnomeCreative/HYBIRD/wiki/Paraviewfiles)
 
 ### [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
 
