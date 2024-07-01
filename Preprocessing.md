@@ -27,7 +27,7 @@ The number that substitutes n_p sets the number of processors that run the simul
 * `-n simulation_name`: Specifies the name of the simulation. Eventually, this is the name of the subfolder created by the simulation. If the name is specified as -n time, then the subfolder will be named as a combination of the date and time of when the simulation starts.
 * Other options: Any parameter set in the configuration file can be overwritten using the following pattern: -{config_parameter} {value} as an additional option in the command line. Particularly useful when a large set of simulations is run, because it cancels the need to have multiple configuration files.
 
-# **Running the code on the HPC@POLITO cluster**
+## **Running the code on the HPC@POLITO cluster**
 
 ![winscp](https://github.com/gnomeCreative/HYBIRD/assets/15344978/99293338-8499-40ec-bf5c-ac2fece81180)<br />
 _The interface of WinSCP_
@@ -36,7 +36,6 @@ On the cluster, the procedure is slightly different. First, to make things easie
 
 ![winscp_login](https://github.com/gnomeCreative/HYBIRD/assets/15344978/3a3f35bd-3633-4139-9740-1666fb3fcd84)<br />
 _The login interface necessary to create a new connection_
-
 
 Once logged in, you will be able to see the files in your folder on the cluster and prepare the simulation environment there. The first thing is to copy the source code of HYBIRD to the cluster and compile the executable there. This is very important! The cluster will be able to run an executable only if it has been compiled there. An executable compiled on a local PC and copied to the cluster will not run.
 
