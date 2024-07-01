@@ -2,22 +2,22 @@
 
 ### Manual
 
-### [Pre-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Preprocessing)
+### [Pre-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Pre%E2%80%90processing)
 
 [The configuration file](https://github.com/gnomeCreative/HYBIRD/wiki/The-configuration-file)
 
 [Restart and geometrical files](https://github.com/gnomeCreative/HYBIRD/wiki/Restart-and-geometrical-files)
 
-### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Postprocessing)
+### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Post%E2%80%90processing)
 
 [Paraview files](https://github.com/gnomeCreative/HYBIRD/wiki/Paraviewfiles)
 
 ### [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
 
-[Tutorial 1](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial_1)
+[Tutorial 1](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-1)
 
-[Tutorial 2](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial_2)
+[Tutorial 2](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-2)
 
-[Tutorial 3](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial_3)
+[Tutorial 3](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-3)
 
-[Tutorial 4](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial_4)
+[Tutorial 4](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-4)
