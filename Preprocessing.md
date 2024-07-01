@@ -1,1 +1,91 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
+**Compilation**
+
+The code can be compiled from scratch directly in the terminal by positioning into the main folder (where the file makefile is located) and typing:
+
+`make clean`
+`make -j 1`
+
+The number "1" can be substituted by the number of processors to be used by the compilation. The recommended number is 4. A larger one might give conflicts, which can be resolved by waiting for the compiler to stop and calling the make command again (compilation restarts from where it had stopped).
+
+The compiler will then produce a subfolder called "dist", in the same folder where the makefile is located. Inside it, there will be some additional subfolders, which contain the main executable, which is called hybird.exe.
+
+**Running the code locally**
+
+![command_line](https://github.com/gnomeCreative/HYBIRD/assets/15344978/821122ff-5553-43ba-98ed-1569de0de1e9)
+
+On a local computer, the executable can be run by preparing a series of files and folders (see the tutorial section, Sec. Tutorials), and by executing the following command on the terminal:
+
+`OMP_NUM_THREADS={n_p} ./hybird.exe -c path/to/config/file.cfg -d path/to/storage/folder -n simulation_name {other options}`
+
+The number that substitutes n_p sets the number of processors that run the simulations. The options are described below:
+
+* -c path/to/config/file.cfg: This is a compulsory option. Specifies the location of the configuration file, which can be of any extension (.cfg is used throughout this manual).
+* -d path/to/storage/folder: Specifies the location of the directory where the results should be created. The directory needs to exist before the code starts running. Note that every simulation run will then create a subfolder within this directory.
+* -n simulation_name: Specifies the name of the simulation. Eventually, this is the name of the subfolder created by the simulation. If the name is specified as -n time, then the subfolder will be named as a combination of the date and time of when the simulation starts.
+* Other options: Any parameter set in the configuration file can be overwritten using the following pattern: -{config_parameter} {value} as an additional option in the command line. Particularly useful when a large set of simulations is run, because it cancels the need to have multiple configuration files.
+
+Running the code on the HPC@POLITO cluster
+
+The interface of WinSCP
+
+On the cluster, the procedure is slightly different. First, to make things easier for those who are not used to working remotely with a terminal, it is recommended to download the software WinSCP. This software creates a graphical interface to manage files and folders on the cluster. When downloaded, open it and select "New Session". Fill in the form with your login data, selecting "legionlogin.polito.it" as the Host name, and fill in your cluster username and password. You can also save these credentials so that you do not have to type them again.
+
+The login interface necessary to create a new connection
+
+Once logged in, you will be able to see the files in your folder on the cluster and prepare the simulation environment there. The first thing is to copy the source code of HYBIRD to the cluster and compile the executable there. This is very important! The cluster will be able to run an executable only if it has been compiled there. An executable compiled on a local PC and copied to the cluster will not run.
+
+In the cluster, it is not a good idea to run the code by issuing a command. Rather, it is necessary to prepare an additional file, a "job file", which can be created with any text editor. The extension is .sh, e.g. myjobfile1.sh. The job file contains the information necessary to run the code, in addition to the command line itself. It contains several options and is needed for the cluster to manage its use by multiple users efficiently. An example job file is provided in the manual folder.
+
+A sample job file
+
+In the following, the options are described. All options need to be preceded by the keyword #SBATCH. Note that a header is present too: #!/bin/bash.
+
+    --job-name: This is the job name that will appear in the cluster queue and will be useful to identify the simulation. It should be meaningful but also short, a maximum of 6 characters is recommended. It is a good idea to use the same name also for the results folder. In the example in Fig. jobfile, this name is d2. Note how this name appears overall four times in the job file. This is recommended to have consistent labelling of the simulation.
+    --mail-type: "ALL" will ensure that every update on the simulation status will be emailed to the user. More options are available in the cluster manual.
+    --partition: "global" is the correct option.
+    --time: This is the maximum real simulation runtime, in hours:minutes
+    . The maximum allowable by the cluster is 10 days, so a safe option is "240:00:00".
+    --nodes: The number of nodes to be employed. HYBIRD is optimized for a single node, so "1" is the correct choice.
+    --mail-user: This is the user email where all updates will be notified.
+    --ntasks-per-node: This is the number of threads. It must be the same number as in the "OMP_NUM_THREAD" option declared below, so care must be taken that these two numbers coincide.
+    --mem-per-cpu: The cluster requires declaring in advance the amount of memory required to run the simulation. This memory will be reserved by the queue manager. The amount needs to be estimated with a good level of precision. Simulations that use only a small part of the reserved memory will be killed, and simulations exceeding it risk slowing down unnecessarily. It is possible to estimate the memory required by running the simulation on a local machine and checking the memory consumption used by hybird.exe in the task manager. Note that in the job file the memory is specified per CPU. In the example in Fig. jobfile, 64 MB have been reserved per CPU, and 4 threads are used. The amount of memory effectively reserved is therefore 4 × 68 = 252 MB.
+    --output: This is a file where the cluster will save the text output generated by HYBIRD. This is the output that, on a local simulation, would be displayed on the terminal.
+    --error: This is a file where the cluster will save any error message.
+
+The job file will also need to have a line that sets up the number of threads. This is export OMP_NUM_THREADS=N where N is the number of threads (4 in the example). Finally, the command line needs to be included in the end, with all relevant options (see previous section). It is not recommended here to use the option -n time to name the simulations with a timestamp. Always use a set name. Important: every option in the configuration file that includes a file path should be updated to make sense in the cluster folder. This includes the particle file, even if it is empty.
+
+Once the job file is ready, the simulation folder should have the following elements:
+
+    The executable hybird.exe
+    The results folder
+    A subfolder inside the results folder, named identically to the simulation name declared in the job file (d2 in the example).
+    The configuration file
+    The particles file(s)
+
+Once this is ready, it is time to submit the job. Open a Cygwin terminal, and use the following command:
+
+css
+
+ssh cluster_username@legionlogin.polito.it
+
+Substitute cluster_username with your personal username in the cluster, answer "yes" to the security question, and type your password when requested. If ssh is not recognized, this means that the Cygwin installation did not include it. This can be easily fixed by running the Cygwin installer, and choosing to include openssh in the installation.
+
+Now you are using the terminal, and you are connected to the cluster. Navigate to the simulation folder, and type:
+
+sbatch jobfile_name.sh
+
+where jobfile_name should be substituted with the name of your job file. The job will then be queued, and will run as soon as the requested resources are available. You will receive an email when this happens. To check the status of the simulation, run:
+
+squeue -u cluster_username
+
+Substitute cluster_username with your personal username in the cluster. You will see a list of all submitted jobs, with their status. R means that a job is running, P means paused, S means suspended, etc. Note that a numerical ID is associated with every job. If you want to kill that job, run:
+
+scancel jobID
+
+and to cancel all jobs, run:
+
+scancel -u cluster_username
+
+When the job is finished, you will receive an email. Should the simulation fail, you can check what was wrong by looking inside the error file in the result folder. If you cannot find this file, probably the folder was not prepared properly before submitting the job file. A more comprehensive guide to this system is available at https://slurm.schedmd.com/quickstart.html.
