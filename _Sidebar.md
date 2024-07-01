@@ -1,6 +1,6 @@
-### [Home](https://github.com/gnomeCreative/HYBIRD/wiki/Home/)
+## [Home](https://github.com/gnomeCreative/HYBIRD/wiki/Home/)
 
-### Manual
+## Manual
 
 ### [Pre-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Pre%E2%80%90processing)
 
@@ -10,7 +10,7 @@
 
 ### [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Post%E2%80%90processing)
 
-### [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
+## [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
 
 [Tutorial 1](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-1)
 
