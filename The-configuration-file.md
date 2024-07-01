@@ -14,15 +14,15 @@ The configuration file, which include setting for both DEM and LBM, is now descr
         Type: Boolean (0-1).
         Default: 0.
 
-    forceFieldSolver: Activates the acceleration field for LBM. If off, there is no external forcing. This is another optimization parameter: keeping it off will increase (slightly) performance.
+`forceFieldSolver`: Activates the acceleration field for LBM. If off, there is no external forcing. This is another optimization parameter: keeping it off will increase (slightly) performance.
         Type: Boolean (0-1).
         Default: 0.
 
-    staticFrictionSolver: Activates static friction in LBM. If off, friction is only a dissipative force that cannot sustain stable structures. This is a key optimization parameter for DEM: keeping it off when not necessary will greatly increase performance.
+`staticFrictionSolver`: Activates static friction in LBM. If off, friction is only a dissipative force that cannot sustain stable structures. This is a key optimization parameter for DEM: keeping it off when not necessary will greatly increase performance.
         Type: Boolean (0-1).
         Default: 0.
 
-**Problem Name**
+## **Problem Name**
 
     problemName: Unless the code has been modified for a specific problem, this parameter should be kept to NONE. It is used to activate parts of the codes that have been implemented for a specific geometry or problem (e.g., an algorithm for printing some additional files, or a special geometry).
         Type: String.
