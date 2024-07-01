@@ -1,6 +1,6 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
 
-# **Compilation**
+## **Compilation**
 
 The code can be compiled from scratch directly in the terminal by positioning into the main folder (where the file makefile is located) and typing:
 
@@ -11,9 +11,9 @@ The number "1" can be substituted by the number of processors to be used by the 
 
 The compiler will then produce a subfolder called "dist", in the same folder where the makefile is located. Inside it, there will be some additional subfolders, which contain the main executable, which is called hybird.exe.
 
-# **Running the code locally**
+###  **Running the code locally**
 
-![command_line](https://github.com/gnomeCreative/HYBIRD/assets/15344978/821122ff-5553-43ba-98ed-1569de0de1e9)
+![command_line](https://github.com/gnomeCreative/HYBIRD/assets/15344978/821122ff-5553-43ba-98ed-1569de0de1e9)<br />
 _A sample command line_
 
 On a local computer, the executable can be run by preparing a series of files and folders (see the tutorial section, Sec. Tutorials), and by executing the following command on the terminal:
