@@ -1,16 +1,16 @@
-The configuration files, which include setting for both DEM and LBM, are now described.
+The configuration file, which include setting for both DEM and LBM, is now described.
 
-**Switchers for solvers**
+## **Switchers for solvers**
 
-    demSolver: Activates the DEM solver. Note that particles can be included also if this parameter is off, but they will not move (see objects below).
+`demSolver`: Activates the DEM solver. Note that particles can be included also if this parameter is off, but they will not move (see objects below).
         Type: Boolean (0-1).
         Default: 0.
 
-    lbmSolver: Activates the LBM solvers. If off, no fluid is included.
+`lbmSolver`: Activates the LBM solvers. If off, no fluid is included.
         Type: Boolean (0-1).
         Default: 0.********
 
-    freeSurfaceSolver: Activates the free-surface solver for LBM. If off, the free surface will not evolve. This is mostly an optimization parameter: if there is no need for the free surface to evolve, keeping it off will increase performance.
+`freeSurfaceSolver`: Activates the free-surface solver for LBM. If off, the free surface will not evolve. This is mostly an optimization parameter: if there is no need for the free surface to evolve, keeping it off will increase performance.
         Type: Boolean (0-1).
         Default: 0.
 
