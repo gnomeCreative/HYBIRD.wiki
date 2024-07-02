@@ -19,3 +19,5 @@
 [Tutorial 3](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-3)
 
 [Tutorial 4](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-4)
+
+[Tutorial 5](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-5)
