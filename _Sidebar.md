@@ -30,3 +30,4 @@
 * [Free surface](https://github.com/gnomeCreative/HYBIRD/wiki/Free-surface)
 * [Solid boundaries and the fluid‐particle coupling](https://github.com/gnomeCreative/HYBIRD/wiki/Solid-boundaries-and-the-fluid%E2%80%90particle-coupling)
 
+## [References](https://github.com/gnomeCreative/HYBIRD/wiki/References)
