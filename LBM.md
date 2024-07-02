@@ -85,3 +85,7 @@ $\rho_\textrm{f}(x,t)=\sum\limits_i f_i(x,t)$,
 $u_\textrm{f}(x,t)=\left(\sum\limits_i f_i(x,t) c_i+F/2\right)/\rho_\textrm{f}(x,t)$.
 
 This basic formulation needs to be extended with a few more terms in order to model debris flow. These represent the effects from the non-Newtonian rheology, the free surface and the interaction with particles, and are addressed in this order in the following.
+
+* [Non‐Newtonian fluids](https://github.com/gnomeCreative/HYBIRD/wiki/Non%E2%80%90Newtonian-fluids)
+* [Free surface](https://github.com/gnomeCreative/HYBIRD/wiki/Free-surface)
+* [Solid boundaries and the fluid‐particle coupling](https://github.com/gnomeCreative/HYBIRD/wiki/Solid-boundaries-and-the-fluid%E2%80%90particle-coupling)
