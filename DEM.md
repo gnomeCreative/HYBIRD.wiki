@@ -116,16 +116,12 @@ This is the simplaset model, which is triggered if the command `staticFrictionSo
 $F_\textrm{t,coll}=- \textrm{min}\left(2\alpha_\textrm{t}\sqrt{k_\textrm{t} \tilde{m}} u_\textrm{t,coll}, \textrm{tan} (\phi_d) F_\textrm{n,coll}\right)$,
 
 where $k_\textrm{t}$ is a tangential stiffness, whose definition depends on the normal contact model:
-%
-\begin{equation}
-\label{eq:tangentialStiffness}
-k^\textrm{t}= \left\{
-\begin{array}{l l}
- k^\textrm{n}_\textrm{L} & \textrm{if the normal model is linear}, \\
- \frac{2 E_\textrm{p}}{(2-\nu_\textrm{p})(1+\nu_\textrm{p})} \sqrt{\tilde{r}} \left(F^\textrm{n}_\textrm{coll}\right)^{-1/3} & \textrm{if the normal model is Hertzian}.
- \end{array}
- \right.\
-\end{equation}
-%
 
-This model applies a dissipative force proportional to the shear between the two particles, an approach that mimics the viscous behavior of a fluid. The maximum force is given by a Coulomb friction criterion. This model simplifies the frictional behavior by implementing only the dynamic component of friction, and thus only the dynamic friction coefficient $\textrm{tan}(\phi_d)$ appears. It was originally developed by Haff and Werner~\cite{Haff1986} and has been successfully used in many  situations~\cite{Poschel2005}
+* If the normal model is linear, $k_\textrm{t}=k_\textrm{n,L}$
+* If the normal model is Hertzian $k_\textrm{t}=\frac{2 E_\textrm{p}}{(2-\nu_\textrm{p})(1+\nu_\textrm{p})} \sqrt{\tilde{r}} \left(F_\textrm{n,coll}\right)^{-1/3}$.
+
+This model applies a dissipative force proportional to the shear between the two particles, an approach that mimics the viscous behavior of a fluid. The maximum force is given by a Coulomb friction criterion. This model simplifies the frictional behavior by implementing only the dynamic component of friction, and thus only the dynamic friction coefficient $\textrm{tan}(\phi_d)$ appears. It was originally developed by Haff & Werner (1986) and has been successfully used in many situations (Poschel & Schawer, 2005).
+
+### The viscous model
+
+Missing...
