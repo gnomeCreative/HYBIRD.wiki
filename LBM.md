@@ -50,7 +50,7 @@ $\frac{\partial f}{\partial t}+c\nabla f=\Omega_\textrm{coll}$,
 
 where the term $\Omega_\textrm{coll}$ implements the effect of collisions. In the lattice, the Boltmann equation appears in a discretized form
 
-f_i (x+ c_i,t+1) = f_i (x,t)+\Omega_{\textrm{coll},i} (x,t).
+$f_i (x+ c_i,t+1) = f_i (x,t)+\Omega_{\textrm{coll},i} (x,t)$.
 
 The definition of $\Omega_\textrm{coll}$ is a crucial point in the development of a LBM formulation. Its precise expression, as given by Boltzmann, is of no practical use in this case. Fortunately, Bhatnagar, Gross, and Krook (1954) proposed an alternative approximate form of $Omega_\textrm{coll}$ as an operator simply driving the system towards thermodynamics equilibrium. Its expression reads 
 
@@ -58,18 +58,18 @@ $\Omega_{\textrm{coll},i}=\frac{f^\textrm{eq}_i-f_i}{\tau}$,
 
 where $\tau$, is a time constant that governs how hard the system is pushed towards equilibrium. The expression of $f^\textrm{eq}$ follows a Maxwell-Boltzmann equilibrium distribution. 
 
-f^\textrm{eq}=\frac{\rho_\textrm{f}}{(2\pi R T)^{3/2}}e^{\frac{-(c-u_\textrm{f})^2}{2 R T}}
+$f^\textrm{eq}=\frac{\rho_\textrm{f}}{(2\pi R T)^{3/2}}e^{\frac{-(c-u_\textrm{f})^2}{2 R T}}$,
 
 with $R$ denoting the universal gas constant and $T$ the temperature. The discretized form of the equilibrium distribution is obtained after a Taylor expansion on $u_\textrm{f}$ up to the second order. Considering that $c=\sqrt{3RT}$, one obtains
 
-$f_i^\textrm{eq} (u_\textrm{f},\rho_\textrm{f}) = \rho_\textrm{f} w_i \left(1+3 c_i\cdotu_\textrm{f} +\frac{9}{2}
-\left(c_i\cdotu_\textrm{f}\right)^2 -\frac{3}{2}u_\textrm{f}\cdotu_\textrm{f}\right)$.
+$f_i^\textrm{eq} (u_\textrm{f},\rho_\textrm{f}) = \rho_\textrm{f} w_i \left(1+3 c_i\cdot u_\textrm{f} +\frac{9}{2}
+\left(c_i\cdot u_\textrm{f}\right)^2 -\frac{3}{2}u_\textrm{f}\cdot u_\textrm{f}\right)$.
 
 The set of weights $w_i$ is chosen so that the collision operator conserves mass and momentum. The values for the D3Q19 are
 
-$w_i = 1/3~\textrm{for}~i=1$
-$w_i = 1/18~\textrm{for}~i=2\textrm{..}7$
-$w_i = 1/36~\quad \textrm{for}~i=8\textrm{..}19$.
+* $w_i = 1/3$ for $i=1$,
+* $w_i = 1/18$ for $i=2\textrm{..}7$,
+* $w_i = 1/36$ for $i=8\textrm{..}19$.
 
 With the LBM presented so far, the dynamics of a Newtonian fluid can be solved. A realization of LBM can be proven to be analogous to the solution of the Navier-Stokes equation if the Knudsen number is small, i.e. provided that the size of an element is much smaller than the length scale of the system~ (Chapman & Cowling, 1991). Stability and accuracy are however limited to the range of small Mach numbers, i.e. in the simulation the condition $\textrm{Ma} = u_\textrm{f}/c_s \ll 1$ should always be respected. The viscosity of the fluid is directly related to the relaxation time $\tau$, according to
 
@@ -77,7 +77,7 @@ $\nu(x,t)=\frac{\tau(x,t)-1/2}{3}$.
 
 If a volumetric force is acting on the system (e.g. gravity), an additional operator $\Omega_\textrm{force}$ needs to be added to the system. There exist different techniques for the implementation of such an operator. Commonly employed is the procedure suggested in Ref.~\cite{Guo2002}, which, given a uniform force field $F$, consists of the addition of the following operator to the right hand of Eq.~\ref{eq:latticeBoltzmann}
 
-$\Omega_{\textrm{force},i}=w_i\left(1-\frac{1}{2\tau}\right)  \left[3\left(c_i-u_\textrm{f}\right)+ c_i\left(c_i\cdotu_\textrm{f}\right)\right]F$.
+$\Omega_{\textrm{force},i}=w_i\left(1-\frac{1}{2\tau}\right)  \left[3\left(c_i-u_\textrm{f}\right)+ c_i\left(c_i\cdot u_\textrm{f}\right)\right]F$.
 
 The reconstruction of the macroscopic velocity also needs to be modified, becoming
 
@@ -141,7 +141,6 @@ The LBM equations are solved only for liquid and interface nodes. Gas nodes are 
 $f_{i'} (x+c_{i'},t+1) = f^{eq}_{i} (u_\textrm{int},\rho_\textrm{atm}) +f^{eq}_{i'} (u_\textrm{int},\rho_\textrm{atm})- f_{i} (x,t)$.
 
 This is analogous to applying a fixed-pressure boundary condition at the interface, and local symmetry conditions for the velocity. In the simulations, $\rho_\textrm{atm}=1$ in lattice units, implying that $\rho_\textrm{f}>1$ everywhere in the liquid.
-
 
 ## Solid boundaries and the fluid-particle coupling
 
