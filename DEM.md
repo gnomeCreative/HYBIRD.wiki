@@ -58,4 +58,6 @@ If the particles are spherical, only the tangential component generates a moment
 
 The contact models are described in the following pages:
 
+* [Normal contact](https://github.com/gnomeCreative/HYBIRD/wiki/Normal-contact)
+* [Tangential contact](https://github.com/gnomeCreative/HYBIRD/wiki/Tangential-contact)
 
