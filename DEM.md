@@ -1,0 +1,131 @@
+![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+
+## Outline of the DEM model
+
+What follows is adapted from Leonardi (2015). DEM is a method that has become over the last years the most common choice for the representation of granular systems (Bicanic, 2007). Every grain $\textrm{p}$ is represented as a Lagrangian point $x_\textrm{p}$ and is idealized as a particle with mass $m_\textrm{p}$ and moment of inertia $J_\textrm{p}$. In a three-dimensional space, the state of a particle is defined by six degrees of freedom, position $x_\textrm{p}$ and orientation $\theta_\textrm{p}$. The evolution of these is governed by Newton's equations of motion,
+
+$m_\textrm{p}\frac{d^2 x_\textrm{p}}{dt^2} = F_\textrm{p}$,
+
+$J_\textrm{p}\frac{d^2 \theta_\textrm{p}}{dt^2} = M_\textrm{p} - \frac{d \theta_\textrm{p}}{dt} \times \left(J_\textrm{p}\frac{d \theta_\textrm{p}}{dt} \right) $
+
+where the force $F_\textrm{p}$ and the moment $M_\textrm{p}$ are the results of the interactions acting on the particle. These are the fluid-particle coupling interactions $F_\textrm{hydro}$ and $M_\textrm{hydro}$ coming from LES, the collisions between particles, and external force fields such as gravity. In general, the interaction resultants are a function not only of position and orientation of the particles, but also of their linear velocity $u_\textrm{p}$ and angular velocity $\omega_\textrm{p}$:
+
+$F_\textrm{p}=F_\textrm{p}\left(x_\textrm{p},u_\textrm{p},\theta_\textrm{p},\omega_\textrm{p}\right)$,
+
+$M_\textrm{p}=M_\textrm{p}\left(x_\textrm{p},u_\textrm{p},\theta_\textrm{p},\omega_\textrm{p}\right)$.
+
+![particleReferenceSystem](https://github.com/gnomeCreative/HYBIRD/assets/15344978/29f86ea9-403d-4d6e-8248-f7e6899ef841) <br>
+_Representation of the DEM particles and of the contact law._
+
+The simplest form of the DEM considers particles to be spheres of radius $r_\textrm{p}$. In this case, checking if two particles $\textrm{p1}$ and $\textrm{p2}$ are in contact is very simple, the overlap between them being
+
+$\xi=r_\textrm{p1}+r_\textrm{p2}-d_{\textrm{p1},\textrm{p2}}$
+
+where $d_{\textrm{p1},\textrm{p2}}=x_\textrm{p2}-x_\textrm{p1}$ is the vector distance between the two centers, which also defines the collision reference system (see figure above), whose first component is
+
+$n=\frac{d_{\textrm{p1},\textrm{p2}}}{d_{\textrm{p1},\textrm{p2}}}$.
+
+The second and third components, $t$ and $b$, are defined according to the component collision velocity vector $u_\textrm{coll}$. The component of $u_\textrm{coll}$ parallel to $n$, the normal collision velocity, can be computed as a function of the translational velocities of the particles $u_\textrm{p1}$ and $u_\textrm{p2}$
+
+$u_\textrm{n,coll}=((u_\textrm{p2}-u_\textrm{p1})\cdot n)n$,
+
+while the component aligned to $t$, the tangential velocity, is computed as a function of the rotational velocities of the particles $\omega_\textrm{p1}$ and $\omega_\textrm{p2}$ too, as
+
+$u_\textrm{t,coll}=u_\textrm{p2}-u_\textrm{p1}-u_\textrm{n,coll}-r_\textrm{p1}\omega_\textrm{p1}\times n-r_\textrm{p2}\omega_\textrm{p2}\times n$.
+
+From the definition of the relative tangential velocity, the remaining two vectors of the collision reference system are defined as
+
+$t=u_\textrm{t,coll}/|u_\textrm{t,coll}|$,
+
+$b=n\times t$.
+
+![clusters](https://github.com/gnomeCreative/HYBIRD/assets/15344978/12aa056a-f7c1-4961-a313-90496492f6b3) <br>
+_A 2-sphere and a 3-sphere cluster._
+
+The overlap represents the elastic deformation of the particles. If $\xi$ is positive, the two particles exchange a repulsive force $F_\textrm{coll}$, whose expression as a function of  $\xi$ is defined according to the contact constitutive model. This representation of debris material as spherical particles is motivated by computational convenience, but is only acceptable as a first approximation of their actual behavior. One of the possibility to overcome this simplification is to represent grains as clusters of spheres, rigidly connected (see figure above). This preserves the simplicity of the contact identification function, but allows for a more realistic representation.
+
+The collision force $F_\textrm{coll}$ is computed by calculation of the moduli of its normal component $F_\textrm{n,coll}$ and tangential component $F_\textrm{t,coll}$, which are both dependent on the employed constitutive model. The final system of interactions during a collision is
+
+$F_\textrm{coll,p1}=-F_\textrm{n,coll}\cdot n+F_\textrm{t,coll}\cdot t$;
+
+$F_\textrm{coll,p2}=F_\textrm{n,coll}\cdot n-F_\textrm{t,coll}\cdot t$;
+
+$M_\textrm{coll,p1}=r_\textrm{p1} F_\textrm{t,coll}\cdot b$;
+
+$M_\textrm{coll,p2}=r_\textrm{p2} F_\textrm{t,coll}\cdot b$.
+
+If the particles are spherical, only the tangential component generates a moment. If the particles are non-spherical, Eq.~\ref{eq:allInteractions} must be adapted to take into account the secondary moment generated by the normal component.
+
+## Normal contact
+
+For the normal collision, two models have been implemented: the damped Hertzian model, and the simpler linear-dashpot model. The model choice depends on the desired level of accuracy, and can be controlled by the user with the command \texttt{contactModel}
+
+### The linear dashpot
+
+The linear dashpot is one of the earliest developed models, and idealizes the contact as a parallel connection with a spring of stiffness $k_\textrm{n,L}$ and a damper with viscous damping coefficient $\alpha_\textrm{n,L}$. The normal collision force acts in the direction $n$ normal to the contact surface and is expressed as
+
+$F_\textrm{n,coll}=k_\textrm{n,L} \xi + 2\alpha_\textrm{n,L}\sqrt{k_\textrm{n,L} \tilde{m}} \dot{\xi}$,
+
+with $\tilde{m}$ being the effective mass defined as $\tilde{m}=m_\textrm{p}m_\textrm{q}/(m_\textrm{p}+m_\textrm{q})$.
+
+![demScheme](https://github.com/gnomeCreative/HYBIRD/assets/15344978/e459dbaa-c7af-475a-bdb6-48a98131e95c) <br>
+_Representation of the DEM and of the contact law._
+
+The overlap obeys Newton's law in the form of a harmonic oscillator
+
+$\ddot{\xi}+2\gamma_\textrm{L}\dot{\xi}+\omega_\textrm{L}^2 \xi=0$,
+
+where $\gamma_\textrm{L}= \alpha_\textrm{n,L}\sqrt{k_\textrm{n,L} /\tilde{m}}$ is the damping ratio, and $\omega_\textrm{L}=\sqrt{k_\textrm{n,L}/\tilde{m}}$ is the frequency of the undamped oscillator. The restitution coefficient $\zeta$, defined as the ratio between the velocity of the particles before and after contact, is constant in this model and is expressed as
+
+$\zeta=\exp { \left( -\frac{\pi \gamma_\textrm{L}}{\sqrt{\omega_\textrm{L}^2-\gamma_\textrm{L}^2}} \right)}$,
+
+if the system is not overdamped. This behavior is unphysical, since experiments~\cite{Kuwabara1987} showed that the coefficient of restitution changes with the impact velocity, albeit not dramatically. The idealization of a constant coefficient of restitution is however desirable from a practical point of view. The coefficient of restitution can be easily estimated with simple experiments, providing access to the determination of $\gamma_\textrm{n,L}$ and $\alpha_\textrm{n,L}$. The time of contact $t_{\textrm{coll},\textrm{L}}$ is also constant in this model, and is inversely proportional to the oscillator frequency
+
+$t_\textrm{coll,L}=\frac{\pi}{\sqrt{\omega_\textrm{L}^2-\gamma_\textrm{L}^2}}$.
+
+In a DEM simulation the time step is chosen so that contacts are represented with an acceptable degree of accuracy. This is usually satisfied by imposing a time step $\Delta t^\textrm{DEM}\lt \frac{1}{10} t_\textrm{coll,L}$. A constant contact time means that the accuracy of the simulation can be easily controlled, which is a favorable property of this model.
+
+### The Hertzian model
+
+The linear-dashpot model presented in the last section does not take correctly into account how the deformation $\xi$ is a function of the shape of the particle. If these are spheres, the contact law should be modified according to the theory of Hertz (1894), which has the advantage of being expressed in terms of the physical properties of the material, namely Young's modulus $E_\textrm{p}$ and Poisson's ratio $\nu_\textrm{p}$. The normal force reads:
+
+$F_\textrm{n,coll}=k_\textrm{n,H}\xi+2 \alpha_\textrm{n,H}\sqrt{k_\textrm{n,H} \tilde{m}} \frac{d\xi}{dt}$,
+
+where the tangent stiffness $k_\textrm{n,H}$ is now a function of the overlap, yielding a non-linear behavior. Its expression is
+
+$k_\textrm{n,H}= \frac{2}{3} \frac{E_\textrm{p}}{1-\nu_\textrm{p}^2} \sqrt{\tilde{r}} \xi^{1/2}$,
+
+where $\tilde{r}=r_\textrm{p1}r_\textrm{p2}/(r_\textrm{p1}+r_\textrm{p2})$ is the effective radius. This equation slightly differs from the canonical Hertz theory. It is a model developed by Tsuji et al. (1992), with the purpose of obtaining a pseudo-Hertzian model characterized by a constant coefficient of restitution. While being not completely sound, this approach is practical since the estimation of the coefficient of restitution $\zeta$  is usually an easy task. The coefficient $\alpha_\textrm{n,H}$ can then be determined from $\zeta$ (Antypov & Elliott, 2011) as
+
+$\alpha_\textrm{n,H}=\frac{-\sqrt{5}\ln{\zeta}}{\sqrt{\ln^2{\zeta}+\pi^2}}$,
+
+In contrast to the linear dashpot, this model however does not provide a simple way to estimate the time step. The collision time, as a matter of fact, is a function of the normal collision velocity, as
+
+$t_\textrm{coll,H} \simeq 1.1 \left(\frac{E_\textrm{p}}{1-\nu_\textrm{p}^2} \rho_\textrm{p}\right)^{2/5} \frac{\tilde{r}}{(u_\textrm{n,coll})^{1/5}}$.
+
+The DEM time step can then be adapted according to the principle $\Delta t^\textrm{DEM}< \frac{1}{10} t_\textrm{coll,H}$ by an evaluation of the maximum particle velocity in the system. Alternatively, the maximum velocity can be predicted in the beginning. This allows the use of a constant time step, a simplification that comes at the expenses of the overall performance of the method.
+
+## Tangential contact
+
+HYBIRD allows the user to choose between two models: a fully developed frictional model, and a simpler viscous model. The former is necessary when the granular system is in a static or quasi-static state, but is much more computationally demanding. The latter is a simpler model, which can be used in highly dynamic systems as a first approximation. The command `staticFrictionSolver` allows the user to control which model to use.
+
+### The viscous model
+
+This is the simplaset model, which is triggered if the command `staticFrictionSolver` is deactivated. The tangential contact force is in this case assumed to be proportional to the component of the relative velocity of the two spheres lying on the contact surface as
+
+$F_\textrm{t,coll}=- \textrm{min}\left(2\alpha_\textrm{t}\sqrt{k_\textrm{t} \tilde{m}} u_\textrm{t,coll}, \textrm{tan} (\phi_d) F_\textrm{n,coll}\right)$,
+
+where $k_\textrm{t}$ is a tangential stiffness, whose definition depends on the normal contact model:
+%
+\begin{equation}
+\label{eq:tangentialStiffness}
+k^\textrm{t}= \left\{
+\begin{array}{l l}
+ k^\textrm{n}_\textrm{L} & \textrm{if the normal model is linear}, \\
+ \frac{2 E_\textrm{p}}{(2-\nu_\textrm{p})(1+\nu_\textrm{p})} \sqrt{\tilde{r}} \left(F^\textrm{n}_\textrm{coll}\right)^{-1/3} & \textrm{if the normal model is Hertzian}.
+ \end{array}
+ \right.\
+\end{equation}
+%
+
+This model applies a dissipative force proportional to the shear between the two particles, an approach that mimics the viscous behavior of a fluid. The maximum force is given by a Coulomb friction criterion. This model simplifies the frictional behavior by implementing only the dynamic component of friction, and thus only the dynamic friction coefficient $\textrm{tan}(\phi_d)$ appears. It was originally developed by Haff and Werner~\cite{Haff1986} and has been successfully used in many  situations~\cite{Poschel2005}
