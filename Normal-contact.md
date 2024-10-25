@@ -2,7 +2,7 @@
 
 ## Normal contact
 
-For the normal collision, two models have been implemented: the damped Hertzian model, and the simpler linear-dashpot model. The model choice depends on the desired level of accuracy, and can be controlled by the user with the command \textt{contactModel}
+For the normal collision, two models have been implemented: the damped Hertzian model, and the simpler linear-dashpot model. The model choice depends on the desired level of accuracy, and can be controlled by the user with the command *contactModel*
 
 ### The linear dashpot
 
