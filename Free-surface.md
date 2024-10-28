@@ -27,6 +27,6 @@ An interface node will evolve into a gas node if its mass falls below zero, and 
 
 The LBM equations are solved only for liquid and interface nodes. Gas nodes are supposed to have no mass, and are therefore neglected. This creates a problem since the populations streaming to the interface nodes from beyond the interface, are not defined. The missing distributions are computed by assuming that the gas node has the same velocity of the interface node $u_\textrm{int}$ and a constant atmospheric density $\rho_\textrm{atm}$, obtaining
 
-$f_{i'} (x+c_{i'},t+1) = f^{eq}_{i} (u_\textrm{int},\rho_\textrm{atm}) +f^{eq}_{i'} (u_\textrm{int},\rho_\textrm{atm})- f_{i} (x,t)$.
+$`f_{i'} (x+c_{i'},t+1) = f^{eq}_{i} (u_\textrm{int},\rho_\textrm{atm}) +f^{eq}_{i'} (u_\textrm{int},\rho_\textrm{atm})- f_{i} (x,t)`$.
 
 This is analogous to applying a fixed-pressure boundary condition at the interface, and local symmetry conditions for the velocity. In the simulations, $\rho_\textrm{atm}=1$ in lattice units, implying that $\rho_\textrm{f}>1$ everywhere in the liquid.
