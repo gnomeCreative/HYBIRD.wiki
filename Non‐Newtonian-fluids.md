@@ -12,7 +12,7 @@ $\tau(x,t)=\frac{1}{2}+3\nu(x,t) \frac{\Delta t }{\rho_\mathrm{ref}\Delta S^2}$.
 
 For many non-Newtonian rheologies, the viscosity is defined as a function of the shear rate $\dot{\gamma}$. Unlike in traditional CFD solvers, where the computation of $\dot{\gamma}$ needs the reconstruction of spatial derivatives, in LBM it can be computed locally from the distribution function as
 
-$ \dot{\gamma}_{ab} (x,t) = \frac{3}{2\tau(x,t)} \sum_i c_{i,b} c_{i,a} (f_i (x,t) -f^\textrm{eq}_{i}(x,t))$,
+$`\dot{\gamma}_{ab} (x,t) = \frac{3}{2\tau(x,t)} \sum_i c_{i,b} c_{i,a} (f_i (x,t) -f^\textrm{eq}_{i}(x,t))`$
 
 where the Einstein notation convention has been used for the indices $a$ and $b$. The capability of LBM to compute the shear rate locally gives a great computational advantage, again simplifying its implementation in parallel architectures.
 
