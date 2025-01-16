@@ -96,4 +96,4 @@ Loading the Paraview files will result in a cuboid dataset. To visualise the flo
 ![laminarflow2](https://github.com/gnomeCreative/HYBIRD/assets/15344978/932713ab-ffb0-43b3-87f6-c36c56fc463b) <br>
 _Graphical visualization of the laminar Poiseuille flow._
 
-Another way to visualise the data is by obtaining a graph. This can be done by selecting the filter Plot Over Line, see the green highlights in the figure above. Once again, the settings in Line Parameter should be defined, but this is done automatically by pressing Z Axis. The profile should be a parabola, with maximum u=2.5u=2.5 for z=1.0z=1.0.
+Another way to visualise the data is by obtaining a graph. This can be done by selecting the filter Plot Over Line, see the green highlights in the figure above. Once again, the settings in Line Parameter should be defined, but this is done automatically by pressing Z Axis. The profile should be a parabola, with maximum u=2.5 for z=1.0.
