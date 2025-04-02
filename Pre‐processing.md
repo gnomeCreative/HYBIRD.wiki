@@ -26,13 +26,31 @@ mkdir -p build && cd build
 # Configure the build system (use Release mode for better performance)  
 cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release  
 
-# Compile the project using all available processor cores  
+# Compile the project using available processor cores  
 cmake --build . --parallel $(nproc) 
 
 ```
 
 ## Compiling the GPU Version
 The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
+Once the CUDA Toolkit is installed, follow these steps to compile the code:
+``` bash
+# Navigate to the target directory  
+cd $(yourdirectory)  
+
+# Create and enter the build directory  
+mkdir build
+cd build
+
+# 
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+
+# if CMake does not find CUDA compile, force CMake to detect CUDA by setting:
+cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\<version>\bin\nvcc.exe"
+
+# Compile the project using available processor cores  
+cmake --build . --parallel $(nproc) 
+```
 
 ## **Compilation**
 
