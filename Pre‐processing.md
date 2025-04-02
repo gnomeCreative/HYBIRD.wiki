@@ -14,7 +14,7 @@ Ensure that the following compilers and tools are installed:
 * `gsb12.4.0`
 
 Once the required dependencies are installed, follow these commands are require to compile the code:
-`
+```
 Move to the directory 
 cd $(yourdirectory)
 Create a Build Directory
@@ -26,7 +26,7 @@ cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 build the project
 cmake --build . --parallel $(nproc)
 
-`
+```
 
 
 ## **Compilation**
