@@ -15,15 +15,15 @@ Ensure that the following compilers and tools are installed:
 
 Once the required dependencies are installed, follow these commands are require to compile the code:
 `
-# Move to the directory 
+Move to the directory 
 cd $(yourdirectory)
-# Create a Build Directory
+Create a Build Directory
 mkdir -p build && cd build
 
-# set up the build mechanism (Release for performance)
+set up the build mechanism (Release for performance)
 cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 
-# build the project
+build the project
 cmake --build . --parallel $(nproc)
 
 `
