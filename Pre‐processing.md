@@ -8,6 +8,26 @@ For compiling the CPU version, we recommend using a Linux-based terminal. On Win
 
 Ensure that the following compilers and tools are installed:
 * `gcc 12.4.0`
+* `g++ 12.4.0`
+* `gfortran 12.4.0`
+* `cmake 3.30.0`
+* `gsb12.4.0`
+
+Once the required dependencies are installed, follow these commands are require to compile the code:
+`
+# Move to the directory 
+cd $(yourdirectory)
+# Create a Build Directory
+mkdir -p build && cd build
+
+# set up the build mechanism (Release for performance)
+cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+# build the project
+cmake --build . --parallel $(nproc)
+
+`
+
 
 ## **Compilation**
 
