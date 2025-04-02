@@ -15,16 +15,17 @@ Ensure that the following compilers and tools are installed:
 
 Once the required dependencies are installed, follow these commands are require to compile the code:
 ``` bash
-Move to the directory 
-cd $(yourdirectory)
-Create a Build Directory
-mkdir -p build && cd build
+# Navigate to the target directory  
+cd $(yourdirectory)  
 
-set up the build mechanism (Release for performance)
-cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+# Create and enter the build directory  
+mkdir -p build && cd build  
 
-build the project
-cmake --build . --parallel $(nproc)
+# Configure the build system (use Release mode for better performance)  
+cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release  
+
+# Compile the project using all available processor cores  
+cmake --build . --parallel $(nproc) 
 
 ```
 
