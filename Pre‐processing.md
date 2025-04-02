@@ -1,9 +1,9 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
 
-# Compile HYBIRD
+# Compile and run HYBIRD
 HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions using a terminal.
 
-## Compiling the CPU Version
+## Compiling and run the CPU Version
 For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
 
 Ensure that the following compilers and tools are installed:
@@ -54,6 +54,9 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 # Compile the project using available processor cores  
 cmake --build . --parallel $(nproc) 
 ```
+
+Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows terminal) using the command:
+`./hybird.exe -c $(configurationfile).cfg -d ./$(results directory -n $(resultdirectoryname)`
 
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
