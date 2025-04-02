@@ -55,7 +55,7 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 cmake --build . --parallel $(nproc) 
 ```
 
-# Compiling HYBRID on Stanage @ Sheffield University
+# Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
 Compilation requires the Cygwin terminal. Open the terminal and execute the following commands:
 
@@ -113,8 +113,11 @@ module load GCC/12.3.0
 export OMP_NUM_THREADS=4
 ./hybird -c $(configurationfile).cfg -d ./$(results directory -n $(resultdirectoryname)
 
-
 ```
+
+# Compiling and running HYBRID GPU on Stanage @ Sheffield University
+HYBRID can also be run in the GPU version on an HPC system. In this case, the Cygwin terminal is sufficient, as the software is neither compiled nor executed locally. To compile the code, follow these steps:
+
 
 
 ## **Compilation**
