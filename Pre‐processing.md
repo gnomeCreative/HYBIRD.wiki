@@ -54,6 +54,36 @@ cmake --build . --parallel $(nproc)
 
 # Compiling HYBRID on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
+Compilation requires the Cygwin terminal. Open the terminal and execute the following commands:
+
+``` bash
+# Login to your account
+ssh $(yourusername).$(hpcname).$(address)
+
+# Navigate to the target directory  
+cd $(yourdirectory) 
+
+# load compilation modules
+module load CMake
+module load GCC/12.3.0
+
+# clone the repository and move to HYBIRD directory 
+git clone https://github.com/gnomeCreative/HYBIRD.git
+cd HYBIRD
+
+# Switch to the last stable CPU branch
+git checkout $(cpu_stable_branch)
+
+# Create the build directory and change into it
+mkdir -p build && cd build
+
+# Configure CMake from the command line passing configure-time options.
+cmake .. -DCMAKE_BUILD_TYPE=Release
+
+# Build the required targets, in this case all of them, using 8 threads.
+cmake --build . --parallel 8
+
+```
 
 
 ## **Compilation**
