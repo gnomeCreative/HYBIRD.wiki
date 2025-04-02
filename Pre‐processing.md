@@ -3,6 +3,9 @@
 # Compile HYBIRD
 HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions using a terminal.
 
+## Compiling the CPU Version
+For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
+
 ## **Compilation**
 
 The code can be compiled from scratch directly in the terminal by positioning into the main folder (where the file makefile is located) and typing:
