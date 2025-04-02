@@ -13,6 +13,8 @@ Ensure that the following compilers and tools are installed:
 * `cmake 3.30.0`
 * `gsb12.4.0`
 
+The inexpert user is redirected to the official [Cywing webpage] (https://www.cygwin.com/install.html) to install the compilers
+
 Once the required dependencies are installed, follow these commands are require to compile the code:
 ``` bash
 # Navigate to the target directory  
