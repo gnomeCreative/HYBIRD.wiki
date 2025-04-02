@@ -154,7 +154,22 @@ cmake --build . --parallel 12
 Once the code is compiled, similary to the CPU version, a `jobfile.sh` is required. The `jobfile` template for the GPU is the following:
 
 ``` bash
+#!/bin/bash
+#SBATCH --partition=gpu-h100     # H100 GPU Partition (same performance as A100 for HYBIRD, probably less busy)
+#SBATCH --qos=gpu
+#SBATCH --gres=gpu:1             # 1 GPU, quarter of a node
+#SBATCH --mem=80G                # 80GB RAM, quarter of a node
+#SBATCH --cpus-per-task=12       # 12 cores, quarter of a node
+#SBATCH --time=0-01:00           # time (DD-HH:MM) CONFIGURE ME AS EXPECTED
+#SBATCH --job-name=HYBIRD-test   # name of the simulation
 
+# Load same modules as used to compile HYBIRD
+module load CMake
+module load GCC/12.3.0
+module load CUDA/12.4.0
+
+# Run HYBIRD
+./hybird -c $(configurationfilename.cfg) -d $(resultsdirectory) -n $(resultsdirectoryname)
 
 ``` 
 
