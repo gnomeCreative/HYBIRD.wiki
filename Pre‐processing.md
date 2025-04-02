@@ -42,7 +42,7 @@ cd $(yourdirectory)
 mkdir build
 cd build
 
-# 
+# Configure the build system
 cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 
 # if CMake does not find CUDA compile, force CMake to detect CUDA by setting:
