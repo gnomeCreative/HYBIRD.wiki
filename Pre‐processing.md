@@ -85,6 +85,34 @@ cmake --build . --parallel 8
 
 ```
 
+To run HYBIRD on an HPC system, a `jobfile.sh` is required. The typical `jobfile` template is the following:
+
+``` bash
+
+#!/bin/bash
+#SBATCH --job-name=SImulation name         # name of the simulation
+#SBATCH --nodes=1                          # number of computers (nodes) to be used
+#SBATCH --ntasks-per-node=1                # number of tasks per node
+#SBATCH --ntasks=1                         # number of taks
+#SBATCH --cpus-per-task=4                  # number of cores (must match export OMP_NUM_THREADS=$(threadsnumber))
+#SBATCH --mem=20G                          # RAM to be allocated per node
+#SBATCH --output=./results/output.txt      # text file for the output
+#SBATCH --error=./results/error.txt        # text file for errors
+#SBATCH --time=96:00:00                    # timeout of the simulation
+#SBATCH --mail-user=$(email)               # email with HPC update (queue time, begin, and end simulation)
+#SBATCH --mail-type=ALL                    # number of email alert regarding the simulation
+
+# load modules
+load CMake
+module load GCC/12.3.0
+
+# run HYBIRD
+export OMP_NUM_THREADS=4
+./hybird -c $(configurationfile).cfg -d ./$(results directory -n $(resultdirectoryname)
+
+
+```
+
 
 ## **Compilation**
 
