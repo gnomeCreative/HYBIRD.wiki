@@ -118,6 +118,46 @@ export OMP_NUM_THREADS=4
 # Compiling and running HYBRID GPU on Stanage @ Sheffield University
 HYBRID can also be run in the GPU version on an HPC system. In this case, the Cygwin terminal is sufficient, as the software is neither compiled nor executed locally. To compile the code, follow these steps:
 
+``` bash
+# Login to your account
+ssh $(yourusername).$(hpcname).$(address)
+
+# switch from login node to interactive GPU node (must for compilation)
+# Get an A100 interactive job (if available request 1/4 node, otherwise it waits for one to become available)
+srun --pty --partition=gpu --qos=gpu --gpus-per-node=1 --mem=80G --cpus-per-task=12 /bin/bash -i
+
+# Alternatively, get an H100 interactive job (if available request 1/4 node, otherwise it waits for one to become available)
+srun --pty --partition=gpu-h100 --qos=gpu --gpus-per-node=1 --mem=80G --cpus-per-task=12 /bin/bash -i
+
+# load compilation modules
+module load CMake
+module load GCC/12.3.0
+module load CUDA/12.4.0
+
+# clone the repository and navigate to the software directory
+git clone https://github.com/gnomeCreative/HYBIRD.git
+cd HYBIRD
+
+# Switch to stable GPU branch
+git checkout cuda_freesurface
+
+# Setup CMake build (80 denotes A100 support, 90 denotes H100 support)
+mkdir build
+cd build
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+
+# Compile
+cmake --build . --parallel 12
+
+```
+
+Once the code is compiled, similary to the CPU version, a `jobfile.sh` is required. The `jobfile` template for the GPU is the following:
+
+``` bash
+
+
+``` 
+
 
 
 ## **Compilation**
