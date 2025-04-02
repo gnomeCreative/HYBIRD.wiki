@@ -31,6 +31,8 @@ cmake --build . --parallel $(nproc)
 
 ```
 
+## Compiling the GPU Version
+The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
 
 ## **Compilation**
 
