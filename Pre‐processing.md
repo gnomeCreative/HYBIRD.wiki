@@ -31,6 +31,9 @@ cmake --build . --parallel $(nproc)
 
 ```
 
+Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
+`export OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile).cfg -d ./$(results directory -n $(resultdirectoryname)`
+
 ## Compiling the GPU Version
 The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
 Once the CUDA Toolkit is installed, follow these steps to compile the code:
