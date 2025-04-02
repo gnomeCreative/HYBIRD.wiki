@@ -52,6 +52,10 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 cmake --build . --parallel $(nproc) 
 ```
 
+# Compiling HYBRID on Stanage @ Sheffield University
+Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
+
+
 ## **Compilation**
 
 The code can be compiled from scratch directly in the terminal by positioning into the main folder (where the file makefile is located) and typing:
