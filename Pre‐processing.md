@@ -62,7 +62,51 @@ Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
 To set up WSL, open  Windows Terminal as an administrator and install WSL by using the command `wsl --install`
 
-Now WSL has been installed. However, the system needs to be prepared to install CUDA. To do so, first enable `sudo` on the local machine (navigate to Settings → System → For Developers, then activate sudo.)
+Now WSL has been installed. However, the system needs to be prepared to install CUDA. To do so, first enable `sudo` on the local machine (navigate to Settings → System → For Developers, then activate sudo.).
+Once sudo is enabled, follow these steps to install CUDA:
+
+``` bash
+
+# update apt environment
+sudo apt update && sudo apt upgrade -y
+
+# verify which Ubuntu version is running
+lsb_release -a
+
+# install Cuda (If using Ubuntu 20.04, replace ubuntu2204 with ubuntu2004 in the URL)
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.0-1_all.deb
+sudo dpkg -i cuda-keyring_1.0-1_all.deb
+sudo apt update
+sudo apt install -y cuda
+
+#verify the version of cuda installed 
+nvcc --version
+nvidia-smi
+
+# check if CUDA is running without issues (if the message “CUDA is working in WSL2!” the procedure was a success)
+cat <<EOF > test.cu
+#include <iostream>
+int main() {
+    std::cout << "CUDA is working in WSL2!\n";
+    return 0;
+}
+EOF
+
+nvcc test.cu -o test
+./test
+
+# install CMake
+sudo apt update
+sudo apt install -y cmake
+
+# verify the installation of CMake (CMake>3.22 required)
+Cmake --version
+
+
+
+
+
+```
 
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
