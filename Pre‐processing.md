@@ -67,23 +67,24 @@ Once sudo is enabled, follow these steps to install CUDA:
 
 ``` bash
 
-# update apt environment
+# Update package lists and upgrade installed packages  
 sudo apt update && sudo apt upgrade -y
 
-# verify which Ubuntu version is running
+# Check the Ubuntu version currently running  
 lsb_release -a
 
-# install Cuda (If using Ubuntu 20.04, replace ubuntu2204 with ubuntu2004 in the URL)
+# Install CUDA (For Ubuntu 20.04, replace "ubuntu2204" with "ubuntu2004" in the URL) 
 wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.0-1_all.deb
 sudo dpkg -i cuda-keyring_1.0-1_all.deb
 sudo apt update
 sudo apt install -y cuda
 
-#verify the version of cuda installed 
+# Verify the installed CUDA version  
 nvcc --version
 nvidia-smi
 
-# check if CUDA is running without issues (if the message “CUDA is working in WSL2!” the procedure was a success)
+# Test if CUDA is working correctly in WSL2  
+# If the output is "CUDA is working in WSL2!", the installation was successful 
 cat <<EOF > test.cu
 #include <iostream>
 int main() {
@@ -95,16 +96,12 @@ EOF
 nvcc test.cu -o test
 ./test
 
-# install CMake
+# Install CMake
 sudo apt update
 sudo apt install -y cmake
 
-# verify the installation of CMake (CMake>3.22 required)
+# Verify CMake installation (Version 3.22 or higher is required)  
 Cmake --version
-
-
-
-
 
 ```
 
