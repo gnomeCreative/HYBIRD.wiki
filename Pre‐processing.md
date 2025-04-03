@@ -131,7 +131,6 @@ sinfo --partition=gpu
 # switch from login node to interactive GPU node (must for compilation)
 # Get an A100 interactive job (if available request 1/4 node, otherwise it waits for one to become available)
 srun --pty --partition=gpu --qos=gpu --gpus-per-node=1 --mem=80G --cpus-per-task=12 /bin/bash -i
-
 # Alternatively, get an H100 interactive job (if available request 1/4 node, otherwise it waits for one to become available)
 srun --pty --partition=gpu-h100 --qos=gpu --gpus-per-node=1 --mem=80G --cpus-per-task=12 /bin/bash -i
 
