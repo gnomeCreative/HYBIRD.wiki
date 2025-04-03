@@ -41,6 +41,13 @@ Once the CUDA Toolkit is installed, follow these steps to compile the code:
 # Navigate to the target directory  
 cd $(yourdirectory)  
 
+# clone the repository and navigate to HYBIRD directory
+git clone https://github.com/gnomeCreative/HYBIRD.git
+cd HYBIRD
+
+# Switch to stable GPU branch
+git checkout cuda_freesurface
+
 # Create and enter the build directory  
 mkdir build
 cd build
