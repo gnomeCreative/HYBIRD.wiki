@@ -121,9 +121,6 @@ cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 
 # Compile the project using available processor cores  
 cmake --build . --parallel $(nproc)
-
-
-
 ```
 
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
