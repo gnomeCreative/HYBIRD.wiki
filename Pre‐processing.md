@@ -20,6 +20,13 @@ Once the required dependencies are installed, follow these commands are require 
 # Navigate to the target directory  
 cd $(yourdirectory)  
 
+# clone the repository and move to HYBIRD directory 
+git clone https://github.com/gnomeCreative/HYBIRD.git
+cd HYBIRD
+
+# Switch to the last stable CPU branch
+git checkout $(cpu_stable_branch)
+
 # Create and enter the build directory  
 mkdir -p build && cd build  
 
