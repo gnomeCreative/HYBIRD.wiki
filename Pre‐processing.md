@@ -105,6 +105,27 @@ Cmake --version
 
 ```
 
+Once these preliminary steps are completed, you can build and run the code:
+
+``` bash
+# Navigate to the target directory  
+# note that WSL is being used and the directory syntax change 
+cd /mnt/c/$(yourdirectory)  
+
+# Create and enter the build directory  
+mkdir build
+cd build
+
+# Configure the build system
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+
+# Compile the project using available processor cores  
+cmake --build . --parallel $(nproc)
+
+
+
+```
+
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
 Compilation requires the Cygwin terminal. Open the terminal and execute the following commands:
