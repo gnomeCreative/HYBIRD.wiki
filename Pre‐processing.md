@@ -39,7 +39,6 @@ cmake --build . --parallel $(nproc)
 ```
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
-
 `OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ## Compiling the GPU Version
