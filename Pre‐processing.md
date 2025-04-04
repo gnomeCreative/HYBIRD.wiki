@@ -126,6 +126,13 @@ Once these preliminary steps are completed, you can build and run the code:
 # note that WSL is being used and the directory syntax change 
 cd /mnt/c/$(yourdirectory)  
 
+# clone the repository and navigate to HYBIRD directory
+git clone https://github.com/gnomeCreative/HYBIRD.git
+cd HYBIRD
+
+# Switch to stable GPU branch
+git checkout cuda_freesurface
+
 # Create and enter the build directory  
 mkdir build
 cd build
