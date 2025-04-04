@@ -39,6 +39,7 @@ cmake --build . --parallel $(nproc)
 ```
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
+
 `OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ## Compiling the GPU Version
@@ -70,6 +71,7 @@ cmake --build . --parallel $(nproc)
 ```
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows terminal) using the command:
+
 `./hybird.exe -c $(configurationfile).cfg -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
@@ -144,8 +146,9 @@ cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 cmake --build . --parallel $(nproc)
 ```
 
-Now that the code is compiled, you can run the analysis using the following command: `./hybird -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)
-`
+Now that the code is compiled, you can run the analysis using the following command: 
+
+`./hybird -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
