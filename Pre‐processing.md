@@ -6,12 +6,12 @@ HYBRID can run either on a CPU or a GPU on a local machine. This guide explains 
 ## Compiling and run the CPU Version
 For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
 
-Ensure that the following compilers and tools are installed:
+Ensure that the following compilers (or their later versions) are installed:
 * `gcc 12.4.0`
 * `g++ 12.4.0`
 * `gfortran 12.4.0`
 * `cmake 3.30.0`
-* `gsb12.4.0`
+* `gdb 12.4.0`
 
 The inexperienced user is directed to the official [Cywing webpage](https://www.cygwin.com/install.html) to install the required compilers.
 
@@ -39,7 +39,7 @@ cmake --build . --parallel $(nproc)
 ```
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
-`export OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
+`OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ## Compiling the GPU Version
 The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
