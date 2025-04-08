@@ -95,6 +95,9 @@ sudo dpkg -i cuda-keyring_1.0-1_all.deb
 sudo apt update
 sudo apt install -y cuda
 
+# Install CUDA toolkit
+sudo apt install nvidia-cuda-toolkit
+
 # Verify the installed CUDA version  
 nvcc --version
 nvidia-smi
@@ -117,7 +120,7 @@ sudo apt update
 sudo apt install -y cmake
 
 # Verify CMake installation (Version 3.22 or higher is required)  
-Cmake --version
+cmake --version
 
 ```
 
