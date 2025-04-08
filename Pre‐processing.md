@@ -76,7 +76,7 @@ Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows
 
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
-To set up WSL, open  Windows Terminal as an administrator and install WSL by using the command `wsl --install`
+To set up WSL, open  Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the (official website)[https://learn.microsoft.com/en-us/windows/wsl/install].
 
 Now WSL has been installed. However, the system needs to be prepared to install CUDA. To do so, first enable `sudo` on the local machine (navigate to Settings → System → For Developers, then activate sudo.).
 Once sudo is enabled, follow these steps to install CUDA:
