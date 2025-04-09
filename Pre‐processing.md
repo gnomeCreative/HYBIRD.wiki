@@ -1,7 +1,8 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
 
 # Compile and run HYBIRD
-HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions using a terminal.
+HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions.
+The preferred way to compile HYBIRD is thorugh a terminal, either Windows or Linux. However, HYBIRD comes with CMake functionality that allows to create compilation packages for IDEs, for example for Visual Studio.
 
 ## Compiling and run the CPU Version
 For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
