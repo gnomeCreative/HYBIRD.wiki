@@ -4,6 +4,8 @@
 HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions.
 The preferred way to compile HYBIRD is thorugh a terminal, either Windows or Linux. However, HYBIRD comes with CMake functionality that allows to create compilation packages for IDEs, for example for Visual Studio.
 
+The CPU version can also run via Cygwin, therefore with Unix compilers but on a Windows machine. For the GPU version this is not possible.
+
 ## Compiling and run the CPU Version
 For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
 
