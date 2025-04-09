@@ -40,7 +40,7 @@ cmake --build . --parallel $(nproc)
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
 
-`OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
+`OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ## Compiling the GPU Version
 The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
@@ -72,7 +72,7 @@ cmake --build . --parallel $(nproc)
 
 Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows terminal) using the command:
 
-`./hybird.exe -c $(configurationfile).cfg -d ./$(resultsDirectory) -n $(resultFolderName)`
+`./hybird.exe -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
@@ -151,7 +151,7 @@ cmake --build . --parallel $(nproc)
 
 Now that the code is compiled, you can run the analysis using the following command: 
 
-`./hybird -c $(configurationfile.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
+`./hybird -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 # Compiling and running HYBRID CPU on Stanage @ Sheffield University
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC.
@@ -209,7 +209,7 @@ module load GCC/12.3.0
 
 # run HYBIRD
 export OMP_NUM_THREADS=4
-./hybird -c $(configurationfile).cfg -d ./$(results directory -n $(resultdirectoryname)
+./hybird -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
 ```
 
@@ -269,8 +269,7 @@ module load GCC/12.3.0
 module load CUDA/12.4.0
 
 # Run HYBIRD
-./hybird -c $(configurationfilename.cfg) -d $(resultsdirectory) -n $(resultsdirectoryname)
-
+./hybird -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 ``` 
 
 
