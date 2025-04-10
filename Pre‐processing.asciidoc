@@ -114,7 +114,6 @@ int main() {
     return 0;
 }
 EOF
-
 nvcc test.cu -o test
 ./test
 
