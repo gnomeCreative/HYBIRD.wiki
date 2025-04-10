@@ -1,4 +1,4 @@
-![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
+[logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
 
 # Compile and run HYBIRD
 HYBRID can run either on a CPU or a GPU on a local machine. This guide explains how to compile both versions.
