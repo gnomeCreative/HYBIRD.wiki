@@ -27,8 +27,8 @@ cd $(yourdirectory)
 git clone https://github.com/gnomeCreative/HYBIRD.git
 cd HYBIRD
 
-# Switch to the last stable CPU branch
-git checkout $(cpu_stable_branch)
+# Switch to the last stable CPU branch (main-CPU)
+git checkout main-CPU
 
 # Create and enter the build directory  
 mkdir -p build && cd build  
