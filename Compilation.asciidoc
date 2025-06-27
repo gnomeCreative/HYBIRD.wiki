@@ -8,7 +8,7 @@ The CPU version can also compile and run via Cygwin, therefore with Unix compile
 # Compiling HYBIRD locally
 
 ## CPU Version
-For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin is the preferred option, which can be downloaded [here](https://www.cygwin.com/).
+For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin or WSL are both good options. Cygwin can be downloaded [here](https://www.cygwin.com/).
 
 Ensure that the following compilers (or their later versions) are installed:
 * `gcc 12.4.0`
