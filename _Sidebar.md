@@ -1,4 +1,4 @@
-# [Home](https://github.com/gnomeCreative/HYBIRD/wiki/Home/)
+* [Home](https://github.com/gnomeCreative/HYBIRD/wiki/Home/)
 Pre-processing:
 * [Compilation](https://github.com/gnomeCreative/HYBIRD/wiki/Pre%E2%80%90processing)
 * [The configuration file](https://github.com/gnomeCreative/HYBIRD/wiki/The-configuration-file)
@@ -7,7 +7,7 @@ Pre-processing:
 Post-processing:
 *  [Post-processing](https://github.com/gnomeCreative/HYBIRD/wiki/Post%E2%80%90processing)
 
-# [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
+* [Tutorials](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorials)
 
 * [Tutorial 1](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-1)
 * [Tutorial 2](https://github.com/gnomeCreative/HYBIRD/wiki/Tutorial-2)
