@@ -3,7 +3,7 @@
 
 ## Pre-processing
 
-### [Compilation](https://github.com/gnomeCreative/HYBIRD/wiki/Pre%E2%80%90processing)
+### [Compilation](https://github.com/gnomeCreative/HYBIRD/wiki/Compilation)
 ### [Execution](https://github.com/gnomeCreative/HYBIRD/wiki/Execution)
 ### [The configuration file](https://github.com/gnomeCreative/HYBIRD/wiki/The-configuration-file)
 ### [Restart and geometrical files](https://github.com/gnomeCreative/HYBIRD/wiki/Restart-and-geometrical-files)
