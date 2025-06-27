@@ -11,11 +11,11 @@ The CPU version can also compile and run via Cygwin, therefore with Unix compile
 For compiling the CPU version, we recommend using a Linux-based terminal. On Windows, Cygwin or WSL are both good options. Cygwin can be downloaded [here](https://www.cygwin.com/).
 
 Ensure that the following compilers (or their later versions) are installed:
-* `gcc 12.4.0`
-* `g++ 12.4.0`
-* `gfortran 12.4.0`
-* `cmake 3.30.0`
-* `gdb 12.4.0`
+- `gcc 12.4.0`
+- `g++ 12.4.0`
+- `gfortran 12.4.0`
+- `cmake 3.30.0`
+- `gdb 12.4.0`
 
 The inexperienced user is directed to the official [Cywing webpage](https://www.cygwin.com/install.html) to install the required compilers.
 
