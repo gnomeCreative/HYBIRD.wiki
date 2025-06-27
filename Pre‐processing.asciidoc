@@ -77,6 +77,8 @@ Once HYBIRD is compiled, it can be run via Cygwin terminal (preferred to Windows
 
 `./hybird.exe -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
+For more info on the command line and the setup, read the corresponding section of this wiki.
+
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
 To set up WSL, open  Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the [official website](https://learn.microsoft.com/en-us/windows/wsl/install).
