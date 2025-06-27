@@ -81,7 +81,7 @@ cmake --build . --parallel $(nproc)
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
 
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
-To set up WSL, open Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the [official website](https://learn.microsoft.com/en-us/windows/wsl/install).
+To set up WSL, open Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the https://learn.microsoft.com/en-us/windows/wsl/install[official website].
 
 Now WSL has been installed. However, the system needs to be prepared to install CUDA. To do so, first enable `sudo` on the local machine (navigate to Settings → System → For Developers, then activate sudo.).
 Once sudo is enabled, follow these steps to install CUDA:
@@ -156,12 +156,12 @@ cmake --build . --parallel $(nproc)
 # Compiling HYBRID an HPC system (e.g. Stanage @ Sheffield University)
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0[Stanage], the University of Sheffield's HPC. For other HPC systems similar steps are likely needed.
 
-![winscp](https://github.com/gnomeCreative/HYBIRD/assets/15344978/99293338-8499-40ec-bf5c-ac2fece81180)<br />
+image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/99293338-8499-40ec-bf5c-ac2fece81180[The interface of WinSCP]
 _The interface of WinSCP_
 
 To make things easier for those who are not used to working remotely with a terminal, it is recommended to also download the software WinSCP. This software creates a graphical interface to manage files and folders on the cluster. When downloaded, open it and select "New Session". Fill in the form with your login data, selecting "stanage.shef.ac.uk" as the Host name, and fill in your cluster username and password. You can also save these credentials so that you do not have to type them again.
 
-image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/3a3f35bd-3633-4139-9740-1666fb3fcd84[login interface]
+image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/3a3f35bd-3633-4139-9740-1666fb3fcd84[The login interface necessary to create a new connection]
 _The login interface necessary to create a new connection_
 
 Once logged in, you will be able to see the files in your folder on the cluster and prepare the simulation environment there (both for compiling and running). Compilation needs to be operated inside the HPC system. This is very important! The cluster will be able to run an executable only if it has been compiled there. An executable compiled on a local PC and copied to the cluster will not run.
