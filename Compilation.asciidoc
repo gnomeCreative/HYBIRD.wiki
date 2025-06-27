@@ -22,15 +22,17 @@ Ensure that the following compilers (or their later versions) are installed:
 
 - `gdb 12.4.0`
 
-The inexperienced user is directed to the official [Cywing webpage](https://www.cygwin.com/install.html) to install the required compilers.
+The inexperienced user is directed to the official https://www.cygwin.com/install.html[Cywing webpage] to install the required compilers.
 
 Once the required dependencies are installed, follow these commands are require to compile the code:
 ``` bash
 # Navigate to the target directory  
 cd $(yourdirectory)  
 
-# clone the repository and move to HYBIRD directory 
+# clone the repository
 git clone https://github.com/gnomeCreative/HYBIRD.git
+
+# move inside the newly created HYBIRD directory 
 cd HYBIRD
 
 # Switch to the last stable CPU branch (main-CPU)
@@ -42,30 +44,32 @@ mkdir -p build && cd build
 # Configure the build system (use Release mode for better performance)  
 cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release  
 
-# Compile the project using available processor cores  
+# Compile the project using available processor cores
 cmake --build . --parallel $(nproc) 
 
 ```
 
 ## GPU Version
-The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
+The GPU version of the code requires the https://developer.nvidia.com/cuda-downloads[CUDA Toolkit]. However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
 Once the CUDA Toolkit is installed, follow these steps to compile the code:
 ``` bash
 # Navigate to the target directory  
 cd $(yourdirectory)  
 
-# clone the repository and navigate to HYBIRD directory
+# Clone the repository
 git clone https://github.com/gnomeCreative/HYBIRD.git
+
+# Move into the newly created HYBIRD directory
 cd HYBIRD
 
 # Switch to stable GPU branch
-git checkout cuda_freesurface
+git checkout main-GPU
 
 # Create and enter the build directory  
 mkdir build
 cd build
 
-# Configure the build system - this depends on the architecture, the line below is an example
+# Configure the build system - this depends on the GPU architecture, the line below is an example
 cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 
 # if CMake does not find CUDA compile, force CMake to detect CUDA by setting:
@@ -75,6 +79,7 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 cmake --build . --parallel $(nproc) 
 ```
 ### Compiling and Running HYBRID GPU on Linux (via WSL)
+
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
 To set up WSL, open Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the [official website](https://learn.microsoft.com/en-us/windows/wsl/install).
 
@@ -135,7 +140,7 @@ git clone https://github.com/gnomeCreative/HYBIRD.git
 cd HYBIRD
 
 # Switch to stable GPU branch
-git checkout cuda_freesurface
+git checkout main-GPU
 
 # Create and enter the build directory  
 mkdir build
@@ -149,7 +154,7 @@ cmake --build . --parallel $(nproc)
 ```
 
 # Compiling HYBRID an HPC system (e.g. Stanage @ Sheffield University)
-Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0), the University of Sheffield's HPC. For other HPC systems similar steps are likely needed.
+Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0[Stanage], the University of Sheffield's HPC. For other HPC systems similar steps are likely needed.
 
 ![winscp](https://github.com/gnomeCreative/HYBIRD/assets/15344978/99293338-8499-40ec-bf5c-ac2fece81180)<br />
 _The interface of WinSCP_
