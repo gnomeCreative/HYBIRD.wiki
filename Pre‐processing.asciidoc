@@ -45,6 +45,8 @@ Once HYBIRD is compiled, it can be run via Cygwin terminal using the command:
 
 `OMP_NUM_THREADS=4 ./hybird.exe -c $(configurationFileDirectory/configurationFileName.cfg) -d ./$(resultsDirectory) -n $(resultFolderName)`
 
+For more info on the command line and the setup, read the corresponding section of this wiki.
+
 ## Compiling the GPU Version
 The GPU version of the code requires the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). However, CUDA is not compatible with Cygwin, so the compilation must be performed using the Windows terminal.
 Once the CUDA Toolkit is installed, follow these steps to compile the code:
