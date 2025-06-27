@@ -2,7 +2,7 @@
 
 Once HYBIRD is compiled, it can be run via terminal. A typical command line looks like this:
 
-![command_line](https://github.com/gnomeCreative/HYBIRD/assets/15344978/821122ff-5553-43ba-98ed-1569de0de1e9)<br />
+image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/821122ff-5553-43ba-98ed-1569de0de1e9[command_line]
 _A sample command line_
 
 On a local computer, the executable created with the CPU version can be run by preparing a series of files and folders (see the tutorial section, Sec. Tutorials), and by executing the following command on the terminal:
@@ -20,7 +20,7 @@ The number that substitutes n_p sets the number of processors that run the simul
 
 In the cluster, it is not a good idea to run the code by issuing a command. Rather, it is necessary to prepare an additional file, a "job file", which can be created with any text editor. The extension is .sh, e.g. myjobfile1.sh. The job file contains the information necessary to run the code, in addition to the command line itself. It contains several options and is needed for the cluster to manage its use by multiple users efficiently. An example job file is provided in the manual folder.
 
-![jobfile](https://github.com/gnomeCreative/HYBIRD/assets/15344978/ce7ec44b-07cc-43b6-8269-6c35e4a375aa)<br />
+image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/ce7ec44b-07cc-43b6-8269-6c35e4a375aa[jobfile]
 _A sample job file_
 
 
