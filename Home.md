@@ -1,10 +1,12 @@
 ![logo](https://github.com/gnomeCreative/HYBIRD/assets/15344978/4bc51b3d-d131-4907-b12f-2daea4688933)
 
-HYBIRD is a numerical code that combines a Lattice-Boltzmann Method (LBM) solver for fluid dynamics with a Discrete Element Method (DEM) solver for the solution of the dynamics of a particle ensemble. Both DEM and LBM are parallelized using OpenMP loops, and therefore optimized for a few processors, sharing memory.
+HYBIRD is a numerical code that combines a Lattice-Boltzmann Method (LBM) solver for fluid dynamics with a Discrete Element Method (DEM) solver for the solution of the dynamics of a particle ensemble. The code exists in two main forms:
+- One with both DEM and LBM parallelized using OpenMP loops. This version is therefore optimized for a few processors, sharing memory.
+- One where DEM runs on CPU, and LBM runs on GPU. This version is to be preferred for full DEM-LBM simulations
 
 **Fluid dynamics with LBM**
 
-The Lattice-Boltzmann Method, commonly abbreviated as LBM, is a recently developed tool for the simulation of fluid systems. Over the last two decades, it has gained increased popularity because of its superior performance on parallel architectures, making LBM one of the most promising tools for the future development of Computational Fluid Dynamics (CFD). LBM is generally successful in handling intricate boundary conditions and is an optimal tool for the coupling of fluid and particles. In this section, a basic version of LBM for fluid dynamics is described, together with the adjustments and extensions necessary for the simulation of debris flows. Further information and a complete overview of the method can be found in Kruger et al. (2017), while a practical implementation guide is provided by Mohamad (2011).
+The Lattice-Boltzmann Method, commonly abbreviated as LBM, is a recently developed tool for the simulation of fluid systems. It is popular because of its superior performance on parallel architectures, and is one of the most promising tools for the future development of Computational Fluid Dynamics (CFD). LBM is generally successful in handling intricate boundary conditions and is an optimal tool for the coupling of fluid and particles. Beyong the wiki, information and a complete overview of the method can be found in Kruger et al. (2017), while a more practical guide is provided by Mohamad (2011).
 
 **Granular dynamics with DEM**
 
