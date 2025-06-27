@@ -161,7 +161,7 @@ _The interface of WinSCP_
 
 To make things easier for those who are not used to working remotely with a terminal, it is recommended to also download the software WinSCP. This software creates a graphical interface to manage files and folders on the cluster. When downloaded, open it and select "New Session". Fill in the form with your login data, selecting "stanage.shef.ac.uk" as the Host name, and fill in your cluster username and password. You can also save these credentials so that you do not have to type them again.
 
-![winscp_login](https://github.com/gnomeCreative/HYBIRD/assets/15344978/3a3f35bd-3633-4139-9740-1666fb3fcd84)<br />
+image::https://github.com/gnomeCreative/HYBIRD/assets/15344978/3a3f35bd-3633-4139-9740-1666fb3fcd84
 _The login interface necessary to create a new connection_
 
 Once logged in, you will be able to see the files in your folder on the cluster and prepare the simulation environment there (both for compiling and running). Compilation needs to be operated inside the HPC system. This is very important! The cluster will be able to run an executable only if it has been compiled there. An executable compiled on a local PC and copied to the cluster will not run.
