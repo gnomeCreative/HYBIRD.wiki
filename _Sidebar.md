@@ -1,5 +1,5 @@
 # [Home](https://github.com/gnomeCreative/HYBIRD/wiki/Home/)
-- Pre-processing:
+Pre-processing:
 * [Compilation](https://github.com/gnomeCreative/HYBIRD/wiki/Pre%E2%80%90processing)
 * [The configuration file](https://github.com/gnomeCreative/HYBIRD/wiki/The-configuration-file)
 * [Restart and geometrical files](https://github.com/gnomeCreative/HYBIRD/wiki/Restart-and-geometrical-files)
