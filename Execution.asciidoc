@@ -114,4 +114,4 @@ and to cancel all jobs, run:
 
 `scancel -u cluster_username`
 
-When the job is finished, you will receive an email. Should the simulation fail, you can check what was wrong by looking inside the error file in the result folder. If you cannot find this file, probably the folder was not prepared properly before submitting the job file. A more comprehensive guide to this system is available at [https://slurm.schedmd.com/quickstart.html](https://slurm.schedmd.com/quickstart.html).
+When the job is finished, you will receive an email. Should the simulation fail, you can check what was wrong by looking inside the error file in the result folder. If you cannot find this file, probably the folder was not prepared properly before submitting the job file. A more comprehensive guide to this system is available at https://slurm.schedmd.com/quickstart.html[https://slurm.schedmd.com/quickstart.html].
