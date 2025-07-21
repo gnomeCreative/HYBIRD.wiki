@@ -78,7 +78,7 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 # Compile the project using available processor cores  
 cmake --build . --parallel $(nproc) 
 ```
-### Compiling and Running HYBRID GPU on Linux (via WSL)
+## GPU version on Windows via WSL (Linux subsystem)
 
 If you are using Windows 10 (version 2004 and higher, Build 19041+) or Windows 11, you can compile and run HYBRID using the Windows Subsystem for Linux (WSL). WSL is the recommended method for running HYBRID on a GPU.
 To set up WSL, open Windows Terminal as an administrator and install WSL by using the command `wsl --install`. A complete description of WSL can be found at the https://learn.microsoft.com/en-us/windows/wsl/install[official website].
