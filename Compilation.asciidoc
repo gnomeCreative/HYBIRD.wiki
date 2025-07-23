@@ -78,6 +78,11 @@ cmake .. -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU Computing Toolkit\CU
 # Compile the project using available processor cores  
 cmake --build . --parallel $(nproc) 
 ```
+Important: the line
+``` bash
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+```
+needs to be adaped to the specific GPU architecture of the system. This can be easily checked online.
 
 ## GPU version on Windows via WSL (Linux subsystem)
 
