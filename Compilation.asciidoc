@@ -159,6 +159,12 @@ cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 cmake --build . --parallel $(nproc)
 ```
 
+Important: the line
+``` bash
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+```
+needs to be adaped to the specific GPU architecture of the system. This can be easily checked online.
+
 # Compiling HYBRID an HPC system (e.g. Stanage @ Sheffield University)
 Alternatively, HYBRID can be run on High-Performance Computing (HPC) systems, if available. The following section explains the procedure for compiling and running HYBRID on https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0[Stanage], the University of Sheffield's HPC. For other HPC systems similar steps are likely needed.
 
@@ -243,5 +249,9 @@ cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
 cmake --build . --parallel 12
 
 ```
-
+Important: the line
+``` bash
+cmake .. -DCMAKE_CUDA_ARCHITECTURES="80;90"
+```
+needs to be adaped to the specific GPU architecture of the system. This can be easily checked online.
 
