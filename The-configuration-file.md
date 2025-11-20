@@ -30,7 +30,7 @@ The configuration file, which include setting for both DEM and LBM, is now descr
 
 ## **Problem File**
 
-`problemFile`: This is used to add a Yaml file for geomnetrical entities. The structure of a Yaml file is described in the Section Geometry.
+`problemFile`: This is used to add a Yaml file for geometrical entities. The structure of a Yaml file is described in the Section Geometry.
         Type: String
         Default: none, it is simply ignored
 
