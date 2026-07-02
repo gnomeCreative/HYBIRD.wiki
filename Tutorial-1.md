@@ -28,7 +28,7 @@ We are using only the LBM solver, and we do not need the free-surface algorithm 
 
 In this case, a minimal setup is necessary for the output files:
 
-* `maxTime=20.0` The code will run for $0~\textrm{s}$ simulation time.
+* `maxTime=20.0` The code will run for $20~\textrm{s}$ simulation time.
 * `restartFluid=false` Computation is from scratch, no restart file is required.
 * `fluidRecycleExpTime=false` No restart files will be generated.
 * `screenExpTime=0.1` The code will show a state line on screen every $0.1~\textrm{s}$ simulation time.
