@@ -238,7 +238,7 @@ git clone https://github.com/gnomeCreative/HYBIRD.git
 cd HYBIRD
 
 # Switch to stable GPU branch
-git checkout cuda_freesurface
+git checkout main-GPU
 
 # Setup CMake build (80 denotes A100 support, 90 denotes H100 support)
 mkdir build
