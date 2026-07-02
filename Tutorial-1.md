@@ -35,7 +35,7 @@ In this case, a minimal setup is necessary for the output files:
 * `fluidExpTime=1.0` The code will generate a fluid Paraview file every $1.0~\textrm{s}$ simulation time.
 * `fluidLagrangianExpTime=0` The code will not generate Lagrangian fluid Paraview files.
 
-The boundary conditions are periodicity in xx and yy, and no-slip walls on zz. This can be set by specifying:
+The boundary conditions are periodicity in $x$ and $y$, and no-slip walls on $z$. This can be set by specifying:
 
 `boundary0=periodic`
 `boundary1=periodic`
